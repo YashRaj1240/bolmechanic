@@ -10,9 +10,14 @@ BolMechanic is a voice-first web application that lets Indian auto mechanics dia
 
 ---
 
-## 🚀 Quick Start (Zero Secret Keys Required)
+## 🚀 Quick Start & 1-Click Live Deployment
 
-### Option 1: Docker (One Command)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FYashRaj1240%2Fbolmechanic)
+
+### Option 1: 1-Click Live Deployment (Vercel)
+Click the **Deploy with Vercel** button above or import `YashRaj1240/bolmechanic` on [vercel.com](https://vercel.com). Zero environment variables required — it deploys and provides an instant HTTPS live link in under 60 seconds!
+
+### Option 2: Docker (One Command)
 ```bash
 docker compose up --build
 ```
