@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BolMechanic — 2-Minute Demo Teleprompter Script</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f293d;
+      --orange: #f97316;
+      --orange-light: #fed7aa;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 2.5rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .timestamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .cue-action {
+      background: rgba(6, 182, 212, 0.08);
+      border-left: 4px solid var(--cyan);
+      padding: 0.75rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      color: #a5f3fc;
+    }
+
+    .cue-action strong {
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .cue-speak {
+      background: rgba(249, 115, 22, 0.08);
+      border-left: 4px solid var(--orange);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 1rem;
+    }
+
+    .cue-speak .label {
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cue-speak p {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    .cue-speak .highlight {
+      color: var(--orange-light);
+      background: rgba(249, 115, 22, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .cue-bot {
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 4px solid var(--emerald);
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 1rem;
+      color: #a7f3d0;
+      margin-bottom: 1rem;
+    }
+
+    .cue-bot strong {
+      color: var(--emerald);
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .tip-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">🎬 Teleprompter Video Script • Max 3 Mins</div>
+    <h1>BolMechanic Demo Script</h1>
+    <p class="subtitle">Read aloud into your microphone while recording your screen (Target: ~2 minutes)</p>
+  </header>
+
+  <!-- STEP 1 -->
+  <div class="section">
+    <div class="timestamp">⏱️ 0:00 – 0:25</div>
+    <h2 class="section-title">Part 1: The Problem & Introduction</h2>
+
+    <div class="cue-action">
+      <strong>Screen Action:</strong>
+      Show the BolMechanic dashboard open at <code>http://localhost:3000</code> or your live Cloud Run URL.
+    </div>
+
+    <div class="cue-speak">
+      <div class="label">🗣️ YOU SPEAK:</div>
+      <p>
+        "Namaste judges! In India, over <span class="highlight">5 million roadside mechanics</span> work in local garages with their hands covered in black engine oil, grease, and carbon while holding heavy tools.
+      </p>
+      <p style="margin-top: 0.75rem;">
+        When a modern sensor-heavy car comes in, wiping their hands and unlocking a greasy phone screen to search manuals or calculate bills is <span class="highlight">physically impossible</span>.
+      </p>
+      <p style="margin-top: 0.75rem;">
+        Meet <strong>BolMechanic</strong> — the hands-free ambient voice copilot built for India's auto workshops. A mechanic puts their phone on the workbench, taps once, and works completely hands-free."
+      </p>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section">
+    <div class="timestamp">⏱️ 0:25 – 1:15</div>
+    <h2 class="section-title">Part 2: Live Spoken OBD-II Fault Diagnosis</h2>
+
+    <div class="cue-action">
+      <strong>Screen Action:</strong>
+      Click the big round microphone button (it turns glowing red/orange with pulse rings).
+    </div>
+
+    <div class="cue-speak">
+      <div class="label">🗣️ YOU SPEAK INTO MIC:</div>
+      <p>
+        "<span class="highlight">BolMechanic, Swift Dzire me pickup drop ho raha hai aur code P0401 hai</span>"
+      </p>
+    </div>
+
+    <div class="cue-bot">
+      <strong>🤖 BolMechanic Speaks Back Aloud:</strong>
+      "Swift Dzire me P0401 ka matlab EGR Valve me flow kam hai. Step 1: Multimeter ko Pin 2 pe lagakar reference voltage check karo (Target: 4.5 se 5.0 Volts)."
+    </div>
+
+    <div class="cue-action">
+      <strong>Screen Action:</strong>
+      Point out the EGR diagnostic card on the right with the multimeter target gauge.
+    </div>
+
+    <div class="cue-speak">
+      <div class="label">🗣️ YOU SPEAK INTO MIC (Report Multimeter Reading):</div>
+      <p>
+        "<span class="highlight">Pin 2 pe 2.4 volts aa raha hai</span>"
+      </p>
+    </div>
+
+    <div class="cue-bot">
+      <strong>🤖 BolMechanic Flags Fault Aloud:</strong>
+      "Reading 2.4V low voltage detect hua. EGR valve wiring short hai ya valve carbon clogged hai. Isse clean ya replace karein."
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section">
+    <div class="timestamp">⏱️ 1:15 – 1:50</div>
+    <h2 class="section-title">Part 3: Voice-Dictated Billing & Instant UPI QR</h2>
+
+    <div class="cue-action">
+      <strong>Screen Action:</strong>
+      Keep mic active. Speak the bill parts and labour naturally.
+    </div>
+
+    <div class="cue-speak">
+      <div class="label">🗣️ YOU SPEAK INTO MIC:</div>
+      <p>
+        "<span class="highlight">EGR cleaning 800, oil filter 250, aur 400 rupaye labour ka bill banao Ramesh ji ke liye</span>"
+      </p>
+    </div>
+
+    <div class="cue-action">
+      <strong>Screen Action:</strong>
+      Show the right panel automatically switching to Job Card: Customer <strong>Ramesh</strong>, itemized breakdown, and Total: <strong>₹1,450</strong>!
+    </div>
+
+    <div class="cue-speak">
+      <div class="label">🗣️ YOU SPEAK INTO MIC (Confirm WhatsApp & UPI):</div>
+      <p>
+        "<span class="highlight">Haan, WhatsApp pe bhej do</span>"
+      </p>
+    </div>
+
+    <div class="cue-action">
+      <strong>Screen Action:</strong>
+      Point out the live scannable UPI QR code and WhatsApp preview that generated on screen!
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="section">
+    <div class="timestamp">⏱️ 1:50 – 2:20</div>
+    <h2 class="section-title">Part 4: Tech Resilience & Wrap Up</h2>
+
+    <div class="cue-action">
+      <strong>Screen Action:</strong>
+      Show the header or terminal running Docker / Google Cloud Run.
+    </div>
+
+    <div class="cue-speak">
+      <div class="label">🗣️ YOU SPEAK:</div>
+      <p>
+        "BolMechanic is production-ready for India:
+      </p>
+      <ul style="margin: 0.75rem 0 0.75rem 1.5rem; font-size: 1.15rem; font-weight: 600; color: #fff;">
+        <li>Starts in <span class="highlight">one command with Docker</span> on port 3000 with zero API keys required.</li>
+        <li>Features an <span class="highlight">Anti-Fragile Architecture</span>: Powered by Google Gemini and Wispr Flow, with seamless fallback to offline browser speech and local rule engine.</li>
+        <li>Built with <span class="highlight">Screen Wake Lock & Ambient Bay Mode</span> so it stays awake for 1 to 3 hours without timing out under the hood.</li>
+      </ul>
+      <p style="margin-top: 0.75rem;">
+        India runs on voice, and BolMechanic empowers India's auto mechanics. Thank you!"
+      </p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    💡 <strong>Recording Tip:</strong> Press <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">Win + Alt + R</kbd> on Windows to start/stop screen recording, or use Loom/OBS. Upload to YouTube as <strong>Unlisted</strong>!
+  </div>
+
+</body>
+</html>
