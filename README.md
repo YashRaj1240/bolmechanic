@@ -6,7 +6,8 @@
 
 BolMechanic is a voice-first web application that lets Indian auto mechanics diagnose vehicle faults, follow step-by-step repair guidance, and generate customer bills — all by speaking in natural Hinglish, without ever touching the screen.
 
-🏆 Built for the **Scaler × Wispr Flow "India Runs on Voice"** Hackathon
+🏆 Built for the **Scaler × Wispr Flow "India Runs on Voice"** Hackathon  
+🌐 **Live Google Cloud App:** [https://bolmechanic-305178984079.asia-south1.run.app](https://bolmechanic-305178984079.asia-south1.run.app) (Hosted on Google Cloud Run, Mumbai `asia-south1`)
 
 ---
 

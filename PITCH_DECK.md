@@ -76,6 +76,7 @@ BolMechanic is built with an **Anti-Fragile, Zero-Vendor-Lock-In Hybrid Architec
 
 ## Slide 5: Hackathon Traction & Technical Demonstration Highlights
 
+- **Live Google Cloud Deployment:** Operational on Google Cloud Run (Mumbai `asia-south1`) at [https://bolmechanic-305178984079.asia-south1.run.app](https://bolmechanic-305178984079.asia-south1.run.app)
 - **8,700+ Lines of Custom Code Written** during the hackathon across Next.js 14, Tailwind CSS, Web Audio, and Docker.
 - **100% Working Prototype:** Spoken fault diagnosis (`P0401`, `P0300`, `P0171`, `P0500`, etc.), real-time multimeter voltage range evaluation, voice-driven billing extraction, and UPI QR code generation.
 - **Docker-Ready:** Starts in a single command (`docker compose up`) on port 3000.
