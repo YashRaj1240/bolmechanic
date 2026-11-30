@@ -96,8 +96,8 @@ async function callGemini({ apiKey, systemPrompt, history, userMessage, contextM
     },
   ];
 
-  // Try ultra-fast modern Gemini Flash models in priority order
-  const models = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview'];
+  // Ultra-fast modern Gemini Flash models verified active on Google AI Studio
+  const models = ['gemini-flash-lite-latest', 'gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview'];
   let lastErr = null;
 
   for (const model of models) {
@@ -106,14 +106,14 @@ async function callGemini({ apiKey, systemPrompt, history, userMessage, contextM
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(7000),
+        signal: AbortSignal.timeout(12000),
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents,
           generationConfig: {
-            temperature: 0.1,
+            temperature: 0.15,
             responseMimeType: 'application/json',
-            maxOutputTokens: 320,
+            maxOutputTokens: 350,
           },
         }),
       });
@@ -153,22 +153,27 @@ export async function POST(request) {
     const effectiveUserMsg =
       userMessage || '[Mechanic is performing a physical inspection under the hood. Check in politely.]';
 
+    const rawUserKey = (typeof body?.apiKey === 'string' ? body.apiKey : '').trim();
+    const isGeminiKey = rawUserKey.startsWith('AQ.') || rawUserKey.startsWith('AIzaSy');
+    const isGroqKey = rawUserKey.startsWith('gsk_');
+    const isOpenAiKey = rawUserKey.startsWith('sk-');
+
     const keys = {
-      groq: (body?.apiKey && provider === 'groq' ? body.apiKey : process.env.GROQ_API_KEY || '').trim(),
-      openai: (body?.apiKey && provider === 'openai' ? body.apiKey : process.env.OPENAI_API_KEY || '').trim(),
-      gemini: (body?.apiKey && provider === 'gemini' ? body.apiKey : process.env.GEMINI_API_KEY || '').trim(),
+      groq: ((provider === 'groq' || isGroqKey) && rawUserKey ? rawUserKey : process.env.GROQ_API_KEY || '').trim(),
+      openai: ((provider === 'openai' || isOpenAiKey) && rawUserKey ? rawUserKey : process.env.OPENAI_API_KEY || '').trim(),
+      gemini: ((provider === 'gemini' || isGeminiKey) && rawUserKey ? rawUserKey : process.env.GEMINI_API_KEY || '').trim(),
     };
 
     const ollamaBase = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').replace(/\/$/, '');
 
     let chosen = provider;
     if (provider === 'auto') {
-      if (keys.groq) chosen = 'groq';
+      if (keys.gemini) chosen = 'gemini';
+      else if (keys.groq) chosen = 'groq';
       else if (keys.openai) chosen = 'openai';
-      else if (keys.gemini) chosen = 'gemini';
       else chosen = 'none';
-    } else if (body?.apiKey && !keys[provider] && provider !== 'ollama') {
-      keys[provider] = body.apiKey.trim();
+    } else if (rawUserKey && !keys[provider] && provider !== 'ollama') {
+      keys[provider] = rawUserKey;
     }
 
     // Zero-key fallback for proactive check-in nudges

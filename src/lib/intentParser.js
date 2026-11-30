@@ -250,6 +250,11 @@ function extractBillingItems(text) {
       const idx = lower.indexOf(alias);
       if (idx !== -1) {
         const end = idx + alias.length;
+        // Ensure whole word boundary so short aliases like 'ac' never match inside 'replace', 'exact', etc.
+        const isStartBoundary = idx === 0 || !/[a-z0-9]/.test(lower[idx - 1]);
+        const isEndBoundary = end === lower.length || !/[a-z0-9]/.test(lower[end]);
+        if (!isStartBoundary || !isEndBoundary) continue;
+
         const overlaps = claimedSpans.some((s) => !(end <= s.start || idx >= s.end));
         if (!overlaps) {
           claimedSpans.push({ start: idx, end });
